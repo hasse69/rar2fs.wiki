@@ -1,5 +1,7 @@
 Note that this FAQ is "work in progress". There are many questions and answers to those still not listed here. Just has not been enough spare time to add them yet. If you feel that a question is not answered here or anywhere else on the Wiki, try posting it to the [rar2fs](http://groups.google.com/group/rar2fs) group.
 
+***
+
 ## 1. Build and Install
 ### Q 1.1. What platforms does rar2fs support?
 A: Currently rar2fs has only been verified to work on Linux (for which it was originally written), FreeBSD 7 and Mac OS X based platforms using the GNU C/C++ compiler. Later versions also includes a port for OpenSolaris (snv\_126 baseline). Both glibc and uClibc distributions have been tested on a number of different architectures. The design of rar2fs has attempted to be as portable as possible. Still there might be several target platforms for which it does not work when it in fact should. In those cases please report it to the [rar2fs](http://groups.google.com/group/rar2fs) group or [issue tracking system](http://code.google.com/p/rar2fs/issues/list). In theory rar2fs should be possible to run on any platform with FUSE support and POSIX threads.
