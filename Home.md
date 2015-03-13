@@ -38,7 +38,7 @@ Note that this change is only required in the libunrar makefile(s). You do not h
 
 ## 2. Usage and Functionality
 ### Q 2.1. Ok, so I built it, now how do I use it?
-A: There are many options that can be fed to the program. The complete set of options are described in the rar2fs [man page](http://code.google.com/p/rar2fs/wiki/ManPage). But in its simplest form rar2fs is invoked like:
+A: There are many options that can be fed to the program. The complete set of options are described in the rar2fs [man page](https://github.com/hasse69/rar2fs/wiki/Manual-Page). But in its simplest form rar2fs is invoked like:
 ```
    rar2fs some_source_folder some_target_folder
 ```
