@@ -6,9 +6,9 @@ SYNOPSIS
        rar2fs [options] source target
 
 DESCRIPTION
-       rar2fs  is  a  FUSE  based  file system that can mount a source RAR archive/volume or a
+       rar2fs  is  a  FUSE  based  file system that can mount a source RAR archive/volume or a     
        directory containing any number of RAR archives on target and access  (read  only)  the
-       contents  as  plain  files/directories. Other files located in the source directory are
+       contents  as  plain  files/directories. Other files located in the source directory are     
        handled transparently. Both compressed and non-compressed (store) archives/volumes  are
        supported  but  full  media seek support (aka. indexing) is only available for non-com‐
        pressed plaintext archives. If a RAR volume is selected as source  the  file  specified
