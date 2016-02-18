@@ -38,7 +38,6 @@ DESCRIPTION
        details.  You should have received a copy of the GNU  General  Public  License
        along with this program. If not, see <http://www.gnu.org/licenses/>
 
-
 OPTIONS
        Besides  the  standard  FUSE options rar2fs accepts the following options that
        can be passed to the program.
@@ -234,29 +233,27 @@ OPTIONS
               unaware  of files inside RAR archives the effect on those files will be
               that of 'noatime'. To overcome this limitation  the  --relatime  option
               may  be  used.   See mount(8) for a description of 'relatime' and other
-              mount options controlling time stamps.
+              mount options related to timestamping.
 
-              Another issue with strictly relying on the host file  system  for  time
-              stamping  is  the  effect on RAR volumes. Since reading data from a RAR
+              Another issue with strictly relying on the host file system for  times‐
+              tamping  is  the  effect  on RAR volumes. Since reading data from a RAR
               volume might not access all files, only parts of the volume will obtain
-              an  updated  time  stamp.  Tools relying on access time to clean up and
+              an  updated  timestamp.  Tools  relying  on access time to clean up and
               delete "old" data might get fooled deleting only a subset of the volume
               resulting in a corrupt archive. By using the --relatime-rar option this
               problem is eliminated by making sure all  files  in  a  volume  set  is
-              always updated on access.
+              always  updated  on  access.  Note that the underlying host file system
+              must be writable and user needs sufficient permissions for this  option
+              to have any effect.
 
               The  --relatime-rar  option  has  the  same  effect as --relatime which
               effectively means that both these options does not need  to  be  speci‐
               fied.  Using  --relatime  makes sense only if updates of the source RAR
               files are not wanted for  some  reason.  There  is  a  slight  overhead
               inflicted by using --relatime-rar since in the case of large RAR volume
-              archives a lot of files will need a new time stamp. The access time  is
+              archives a lot of files will need a new timestamp. The access  time  is
               updated  only  at first read access after a file was opened which means
               overhead should be almost negligible.
-
-
-BUGS
-       -
 
 SEE ALSO
        mount(8), mount.fuse(8), fusermount(1)
@@ -270,5 +267,5 @@ AUTHOR
 
 
 
-Wed, Feb 10, 2016                         v                                 RAR2FS(1)
+Wed, Feb 11, 2016                         v                                 RAR2FS(1)
 ```
