@@ -120,7 +120,6 @@ OPTIONS
               acquire  more  levels  of  nesting  stacking  of rar2fs file systems is
               needed.
 
-
        --exclude="<file>[;<file>;...]"
 
        --exclude=<path>
@@ -176,7 +175,6 @@ OPTIONS
               muxers  will  expose themselves by generating invalid frame counts. The
               latter is automatically detected by rar2fs.
 
-
        --no-lib-check
               disable dynamic library consistency check
 
@@ -201,7 +199,6 @@ OPTIONS
               choosing  buffer  size.  There  is  no cap on the size itself. The only
               requirement is that it is a 'power of 2' Megabytes, eg.  1,2,4,8,  etc.
               The default size is 4MiB.
-
 
        --hist-size=n
               tune the size of I/O buffer history
@@ -246,14 +243,14 @@ OPTIONS
               must be writable and user needs sufficient permissions for this  option
               to have any effect.
 
-              The  --relatime-rar  option  has  the  same  effect as --relatime which
-              effectively means that both these options does not need  to  be  speci‐
-              fied.  Using  --relatime  makes sense only if updates of the source RAR
-              files are not wanted for  some  reason.  There  is  a  slight  overhead
-              inflicted by using --relatime-rar since in the case of large RAR volume
-              archives a lot of files will need a new timestamp. The access  time  is
-              updated  only  at first read access after a file was opened which means
-              overhead should be almost negligible.
+              Except  from  what is described above the --relatime-rar option has the
+              same effect as --relatime  which  effectively  means  that  both  these
+              options  does  not  need  to be specified. Using --relatime makes sense
+              only if updates of the source RAR files are not wanted for some reason.
+              There  is  a slight overhead inflicted by using --relatime-rar since in
+              the case of large RAR volume archives a lot of files will  need  a  new
+              timestamp. The access time is updated only at first read access after a
+              file was opened which means overhead should be almost negligible.
 
 SEE ALSO
        mount(8), mount.fuse(8), fusermount(1)
