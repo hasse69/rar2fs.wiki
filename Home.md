@@ -16,8 +16,12 @@ A: It depends. The rar2fs package can be officially downloaded in two different 
 ```
 If the latest version is checked out from the git trunk some additional preparations are needed.
 
-Grab the latest unrar source from here http://www.rarlab.com/rar_add.htm , find "Unrar Source" and extract it into the git clone of rar2fs
+Grab the latest unrar source from here http://www.rarlab.com/rar_add.htm , find "Unrar Source" and extract it into the git clone of rar2fs.
+
+Neatly packed instructions for the latest rar version and rar2fs.
 ```
+    git clone https://github.com/hasse69/rar2fs.git
+    cd rar2fs
     wget http://www.rarlab.com/rar/unrarsrc-5.4.5.tar.gz
     tar -zxvf unrarsrc-5.4.5.tar.gz
 ```
@@ -26,6 +30,7 @@ Compile the library from the relative path of the git clone and install it.
    cd unrar
    make lib
    sudo make install-lib
+   cd ..
 ```
 Following compilation of the unrar libs, it's then easy to install if _GNU autoconf/autoheader/automake_ tools are all setup properly and of compatible version.
 ```
