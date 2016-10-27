@@ -14,10 +14,13 @@ A: It depends. The rar2fs package can be officially downloaded in two different 
 ```
     ./configure && make && make install
 ```
-If the latest version is checked out from the SVN trunk some additional preparations are needed.
+If the latest version is checked out from the git trunk some additional preparations are needed.
 
-Grab the latest unrar source from here http://www.rarlab.com/rar_add.htm , find "Unrar Source"
-
+Grab the latest unrar source from here http://www.rarlab.com/rar_add.htm , find "Unrar Source" and extract it into the git clone of rar2fs
+```
+    wget http://www.rarlab.com/rar/unrarsrc-5.4.5.tar.gz
+    tar -zxvf unrarsrc-5.4.5.tar.gz
+```
 Following compilation of the unrar libs, it's then easy to install if _GNU autoconf/autoheader/automake_ tools are all setup properly and of compatible version.
 ```
     autoreconf -f -i
