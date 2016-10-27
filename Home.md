@@ -21,10 +21,11 @@ Grab the latest unrar source from here http://www.rarlab.com/rar_add.htm , find 
     wget http://www.rarlab.com/rar/unrarsrc-5.4.5.tar.gz
     tar -zxvf unrarsrc-5.4.5.tar.gz
 ```
-Compile the library from the relative path of the git clone.
+Compile the library from the relative path of the git clone and install it.
 ```
    cd unrar
    make lib
+   sudo make install-lib
 ```
 Following compilation of the unrar libs, it's then easy to install if _GNU autoconf/autoheader/automake_ tools are all setup properly and of compatible version.
 ```
