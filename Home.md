@@ -35,7 +35,8 @@ Compile the library from the relative path of the git clone and install it.
 Following compilation of the unrar libs, it's then easy to install if _GNU autoconf/autoheader/automake_ tools are all setup properly and of compatible version.
 ```
     autoreconf -f -i
-    ./configure && make && make install
+    ./configure && make
+    sudo make install
 ```
 
 ### Q 1.4. What is the story behind this stubs folder?
