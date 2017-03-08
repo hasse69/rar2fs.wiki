@@ -96,3 +96,77 @@ A: Yes, of course there is. The most common reason for slow folder display is th
 ### Q 2.9. rar2fs is supposed to support RARs inside RARs, but my VobSub packages does not work properly. Why is that?
 Check out the _--seek-depth_ option. It will most likely be the answer to your question. The rar2fs man page will tell you more. Note that from version 1.14.0, seek depth will be set to the maximum supported value by default. From version 1.15.22 the option _--seek-depth_ is
 obsolete and _--seek-depth=0_ is replaced by _--flat-only_.
+
+## 3. Automount rar2fs
+### Q: How do I use automatically mount rar2fs using systemd?
+A: There are probably multiple ways this can be achieved but one way is to use systemd with ".automount" and ".mount" unit files.
+Example setup:
+* Mountpoint with .rar archives in it: /mnt/mymount/rarfiles
+* Mountpoint where rar2fs will serve the magic: /mnt/mymount/magic
+
+systemd requires that the unit files has the same name as the "where" path but with "-" instead of "/" to reflect the filesystem path.
+
+Create the two files like below, change the name of the file to your desired path. Then copy the contents and change the path once more and add any additional options that you want to pass to rar2fs for mounting.
+
+  * mnt-mymount-magic.automount
+
+```
+[Unit]
+Description=Automount magic
+
+[Automount]
+Where=/mnt/mymount/magic
+
+[Install]
+WantedBy=multi-user.target
+```
+
+  * mnt-mymount-magic.mount
+
+```
+[Unit]
+Description=Show me some rar2fs magic
+
+[Mount]
+What=/mnt/mymount/rarfiles
+Where=/mnt/mymount/magic
+Type=fuse.rar2fs
+Options=allow_other
+
+[Install]
+WantedBy=multi-user.target
+```
+
+If we did everything correct above we should now be able to copy and enable the unit files:
+```
+   # Copy files to systemd
+   cp mnt-mymount-magic.* /etc/systemd/system/
+   # Reload systemd before trying to start them
+   systemctl daemon-reload
+```
+
+We should now try to start the .automount unit to see that it's functioning correctly:
+```
+  systemctl start mnt-mymount-magic.automount
+  systemctl status mnt-mymount-magic.automount
+  ● mnt-mymount-magic.automount - Automount magic
+  Loaded: loaded (/etc/systemd/system/mnt-mymount-magic.automount; disabled; vendor preset: disabled)
+  Active: active (waiting) since Wed 2017-03-08 18:38:50 CET; 31min ago
+   Where: /mnt/mymount/magic
+
+  mar 08 18:38:50 hostname systemd[1]: Set up automount Automount magic. 
+```
+
+And for the last part we'll enable the service and verify that it mounts:
+```
+  # Enable the systemd unit
+  systemctl enable mnt-mymount-magic.automount
+  # List contents in magic (if you have any .rar files in /mnt/mymount/rarfiles already)
+  ls /mnt/mymount/magic
+  # Now let's check that the mount was successfull
+  systemctl status mnt-mymount-magic.mount
+
+  # You should get something like this from the status command if all went OK
+  mar 08 18:21:00 hostname systemd[1]: Mounting Automount magic...
+  mar 08 18:21:00 hostname rar2fs[15002]: mounted /mnt/mymount/magic
+```
