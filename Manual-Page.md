@@ -104,22 +104,6 @@ OPTIONS
               containing a lot of RAR volumes (or volumes with a lot of  files)  will
               become since the number of open/search/close requests can be reduced.
 
-       --seek-depth=n
-
-       --flat-only
-              control number of levels down RAR files are parsed inside main archive
-
-              Currently  one  instance  of  a rar2fs file system can expand up to two
-              levels of nested RAR archives. The --flat-only option can  be  used  to
-              tell rar2fs to expand only the first level. In some specific situations
-              enabling this option might increase folder load time but typically will
-              not  have any other effect than loosing the rar-inside-rar feature. The
-              --flat-only replaces the obsoleted --seek-depth=0 option  which  is  no
-              longer  supported. The --seek-depth option is however still accepted as
-              a dummy for backwards compatibility but provides no  functionality.  To
-              acquire  more  levels  of  nesting  stacking  of rar2fs file systems is
-              needed.
-
        --exclude="<file>[;<file>;...]"
 
        --exclude=<path>
