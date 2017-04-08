@@ -95,7 +95,7 @@ A: Yes, of course there is. The most common reason for slow folder display is th
 
 ### Q 2.9. rar2fs is supposed to support RARs inside RARs, but my VobSub packages does not work properly. Why is that?
 Check out the _--seek-depth_ option. It will most likely be the answer to your question. The rar2fs man page will tell you more. Note that from version 1.14.0, seek depth will be set to the maximum supported value by default. From version 1.15.22 the option _--seek-depth_ is
-obsolete and _--seek-depth=0_ is replaced by _--flat-only_.
+obsolete and _--seek-depth=0_ is replaced by _--flat-only_. From version 1.24.0 this option and the built-in support for multi level archives has been completely removed. To expand multi-level archives stacking should be used instead.
 
 ## 3. Automount rar2fs
 ### Q: How do I use automatically mount rar2fs using systemd?
