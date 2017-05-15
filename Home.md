@@ -4,21 +4,21 @@ Note that this FAQ is "work in progress". There are many questions and answers t
 
 ## 1. Build and Install
 ### Q 1.1. What platforms does rar2fs support?
-A: Currently rar2fs has only been verified to work on Linux (for which it was originally written), FreeBSD 7 and Mac OS X based platforms using the GNU C/C++ compiler. Later versions also includes a port for OpenSolaris (snv\_126 baseline). Both glibc and uClibc distributions have been tested on a number of different architectures. The design of rar2fs has attempted to be as portable as possible. Still there might be several target platforms for which it does not work when it in fact should. In those cases please report it to the [rar2fs](http://groups.google.com/group/rar2fs) group or [issue tracking system](https://github.com/hasse69/rar2fs/issues). In theory rar2fs should be possible to run on any platform with FUSE support and POSIX threads.
+A: Currently rar2fs has only been verified to work on Linux (for which it was originally written), FreeBSD 7 and Mac OS X based platforms using the GNU C/C++ compiler. Later versions also includes a port for OpenSolaris (snv\_126 baseline) and Windows using the WinFSP/cygfuse layer. Both glibc and uClibc distributions have been tested on a number of different architectures. The design of rar2fs has attempted to be as portable as possible. Still there might be several target platforms for which it does not work when it in fact should. In those cases please report it to the [rar2fs](http://groups.google.com/group/rar2fs) group or [issue tracking system](https://github.com/hasse69/rar2fs/issues). In theory rar2fs should be possible to run on any platform with FUSE support and POSIX threads.
 
 ### Q 1.2. There is no configure script!? Why is that?
 A: There is now. The GNU Autotools suit is supported starting from version 1.13.7. The earlier build systems is still available though. To use that edit [config.mk](https://github.com/hasse69/rar2fs/blob/master/config.mk) and do 'make -f Makefile.mk'. However, future support will be limited and there is no telling when it will be removed completely or even break before that happens.
 
 ### Q 1.3. How do I build this package?
-A: It depends. The rar2fs package can be officially downloaded in two different ways. As a released distribution in the form of a compressed tar-ball or by using the latest version checked out from the SVN trunk. The build procedure is similar but not identical. Using the earlier build system the procedure is the same, see question 1.2 above. For automake builds the released tar-ball is already prepared and a simple command sequence as seen below should do the trick (from the source tree root).
+A: It depends. The rar2fs package can be officially downloaded in two different ways. As a released distribution in the form of a compressed tar-ball or by using the latest version cloned from the git repository itself. The build procedure is similar but not identical. Using the earlier build system the procedure is the same, see question 1.2 above. For automake builds the released tar-ball is already prepared and a simple command sequence as seen below should do the trick (from the source tree root).
 ```
     ./configure && make && make install
 ```
-If the latest version is checked out from the git trunk some additional preparations are needed.
+If the latest version is checked out from the git some additional preparations are needed.
 
-Grab the latest unrar source from here http://www.rarlab.com/rar_add.htm , find "Unrar Source" and extract it into the git clone of rar2fs.
+Grab the latest UnRAR source from here http://www.rarlab.com/rar_add.htm , find "UnRAR source" and extract it into the git clone of rar2fs.
 
-Neatly packed instructions for the latest rar version and rar2fs.
+Neatly packed instructions for the (at time of writing) latest UnRAR source version and rar2fs.
 ```
     git clone https://github.com/hasse69/rar2fs.git
     cd rar2fs
