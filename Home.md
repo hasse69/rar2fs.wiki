@@ -99,7 +99,8 @@ obsolete and _--seek-depth=0_ is replaced by _--flat-only_. ****Note that from v
 
 ## 3. Automount with rar2fs
 ### Q 3.1. How do I automatically mount with rar2fs using systemd?
-A: There are probably multiple ways this can be achieved but one way is to use systemd with ".automount" and ".mount" unit files.
+A: To automatically mount using systemed you need to edit/create ".automount" and ".mount" unit files.
+
 Example setup:
 * Mountpoint with .rar archives in it: /mnt/mymount/rarfiles
 * Mountpoint where rar2fs will serve the magic: /mnt/mymount/magic
