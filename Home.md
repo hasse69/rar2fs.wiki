@@ -98,7 +98,7 @@ Check out the _--seek-depth_ option. It will most likely be the answer to your q
 obsolete and _--seek-depth=0_ is replaced by _--flat-only_. ****Note that from version 1.24.0 this option and the built-in support for multi level archives has been completely removed. To expand multi-level archives stacking should be used instead.****
 
 ## 3. Automount with rar2fs
-### Q: How do I automatically mount with rar2fs using systemd?
+### Q 3.1: How do I automatically mount with rar2fs using systemd?
 A: There are probably multiple ways this can be achieved but one way is to use systemd with ".automount" and ".mount" unit files.
 Example setup:
 * Mountpoint with .rar archives in it: /mnt/mymount/rarfiles
