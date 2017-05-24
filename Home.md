@@ -97,8 +97,8 @@ A: Yes, of course there is. The most common reason for slow folder display is th
 Check out the _--seek-depth_ option. It will most likely be the answer to your question. The rar2fs man page will tell you more. Note that from version 1.14.0, seek depth will be set to the maximum supported value by default. From version 1.15.22 the option _--seek-depth_ is
 obsolete and _--seek-depth=0_ is replaced by _--flat-only_. ****Note that from version 1.24.0 this option and the built-in support for multi level archives has been completely removed. To expand multi-level archives stacking should be used instead.****
 
-## 3. Automount using rar2fs
-### Q: How do I automatically mount rar2fs using systemd?
+## 3. Automount with rar2fs
+### Q: How do I automatically mount with rar2fs using systemd?
 A: There are probably multiple ways this can be achieved but one way is to use systemd with ".automount" and ".mount" unit files.
 Example setup:
 * Mountpoint with .rar archives in it: /mnt/mymount/rarfiles
