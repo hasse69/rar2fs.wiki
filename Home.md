@@ -99,13 +99,13 @@ obsolete and _--seek-depth=0_ is replaced by _--flat-only_. ****Note that from v
 
 ## 3. Automount with rar2fs
 ### Q 3.1. How do I automatically mount with rar2fs using systemd?
-A: To automatically mount using systemed you need to edit/create ".automount" and ".mount" unit files.
+A: To automatically mount using _systemd_ you need to edit/create the _.automount_ and _.mount_ unit files.
 
 Example setup:
-* Mountpoint with .rar archives in it: /mnt/mymount/rarfiles
-* Mountpoint where rar2fs will serve the magic: /mnt/mymount/magic
+* Mount point with .rar archives in it: /mnt/mymount/rarfiles
+* Mount point where rar2fs will serve the magic: /mnt/mymount/magic
 
-systemd requires that the unit files has the same name as the "where" path but with "-" instead of "/" to reflect the filesystem path.
+systemd requires that the unit files has the same name as the "where" path but with "-" instead of "/" to reflect the file system path.
 
 Create the two files like below, change the name of the file to your desired path. Then copy the contents and change the path once more and add any additional options that you want to pass to rar2fs for mounting.
 
@@ -146,7 +146,7 @@ If we did everything correct above we should now be able to copy and enable the 
    systemctl daemon-reload
 ```
 
-We should now try to start the .automount unit to see that it's functioning correctly:
+We should now try to start the _.automount_ unit to see that it's functioning correctly:
 ```
   systemctl start mnt-mymount-magic.automount
   systemctl status mnt-mymount-magic.automount
