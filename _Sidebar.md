@@ -8,6 +8,3 @@
 [Fuse4x Home](https://fuse4x.github.io/)  
 [OSXFUSE Home](https://osxfuse.github.io/)  
 [Mailing List Archives on Nabble](http://rar2fs.2307466.n4.nabble.com/)
-
-**Groups**  
-[Project Mailing List](https://groups.google.com/forum/#!forum/rar2fs)
