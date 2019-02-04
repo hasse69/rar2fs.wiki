@@ -97,6 +97,16 @@ A: Yes, of course there is. The most common reason for slow folder display is th
 Check out the _--seek-depth_ option. It will most likely be the answer to your question. The rar2fs man page will tell you more. Note that from version 1.14.0, seek depth will be set to the maximum supported value by default. From version 1.15.22 the option _--seek-depth_ is
 obsolete and _--seek-depth=0_ is replaced by _--flat-only_. ****Note that from version 1.24.0 this option and the built-in support for multi level archives has been completely removed. To expand multi-level archives stacking should be used instead.****
 
+### Q 2.10. Why is rar2fs crashing when running on musl-libc based systems such as Alpine Linux?
+musl-libc has a lower thread stack size by default than glibc, 80K vs 2M. This is causing fuse to crash.
+The stack size for fuse processes can be changed using the following environment variable `FUSE_THREAD_STACK`.
+
+e.g.
+```
+// set FUSE_THREAD_STACK to 160K instead of using the musl default of 80K
+export FUSE_THREAD_STACK=160000
+```
+
 ## 3. Automount with rar2fs
 ### Q 3.1. How do I automatically mount with rar2fs using systemd?
 A: To automatically mount using _systemd_ you need to edit/create the _.automount_ and _.mount_ unit files.
