@@ -91,4 +91,33 @@ $ find / -name *fuse*
 /usr/lib/libfuse.dll.a
 /usr/lib/pkgconfig/fuse.pc
 ```
-**WORK IN PROGRESS**
+# Step 5. Configure and install rar2fs
+From a Cygwin-terminal enter the _rar2fs_ folder
+```
+$ cd rar2fs
+$ ./configure --with-fuse=/usr/include/fuse
+…
+<lots of output>
+…
+configure: creating ./config.status
+config.status: creating Makefile
+config.status: creating config.h
+config.status: executing depfiles commands
+$ make
+$ make install
+$ which rar2fs
+/usr/local/bin/rar2fs
+$ rar2fs
+Usage: rar2fs source mountpoint [options]
+Try rar2fs -h' or rar2fs --help’ for more information.
+```
+Now you have a working rar2fs executable possible to run from a Cygwin-terminal.
+To integrate _rar2fs_ fully as a Windows (net) service you need to read up on the WinFSP documentation.
+But one source of information is here https://github.com/billziss-gh/winfsp/wiki/WinFsp-Service-Architecture
+
+The WinFSP/Cygwin build of _rar2fs_ introduces a few more mount options, most of which you normally do not need to worry about. What is important is to set the _uid_ and _gid_ to -1. This will make sure the mount is performed with credentials belonging to current user and group rather than _System_, which is otherwise the default.
+Another thing to remember is how _Cygfuse_ works with mount points. If you chose to mount to a folder that folder must *not* exist under Cygwin prior to the mount (compare with Linux for which the folder must exist or else the mount will fail). It is also possible to mount to a Windows drive letter instead of a local folder. Below is an example of such a mount to drive P:
+```
+$ rar2fs /cygdrive/x/files/ p: -ouid=-1,gid=-1
+``` 
+The P: drive can now be accessed as any other drive from the Windows explorer or from _Cygwin_ as _/cygdrive/p_.
