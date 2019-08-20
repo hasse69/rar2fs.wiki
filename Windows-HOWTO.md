@@ -3,6 +3,8 @@ The instructions are written primarily for use with WinFSP and 64-bit Windows 10
 
 # Step 1. Download and install Cygwin
 
+Download _Cygwin_ from here https://www.cygwin.com/.
+
 You install by running _setup-x86_64.exe_ (64-bit installation) or _setup-x86.exe_ (32-bit installation).
 To complete the build and run _rar2fs_ requires at least the following packages to be installed:
 
@@ -115,7 +117,9 @@ Now you have a working _rar2fs_ executable possible to run from a Cygwin-termina
 To integrate _rar2fs_ fully as a Windows (net) service you need to read up on the _WinFSP_ documentation.
 But one source of information is here https://github.com/billziss-gh/winfsp/wiki/WinFsp-Service-Architecture
 
-The _WinFSP/Cygwin_ build of _rar2fs_ introduces a few different mount options compared to legacy _FUSE_, most of which you normally do not need to worry about. The `rar2fs --help` command will always show the latest set of options available to you. Here is an example of the options available at time of writing:
+***
+
+The _WinFSP/Cygwin_ build of _rar2fs_ introduces a few different mount options compared to legacy _FUSE_, most of which you normally do not need to worry about. The `rar2fs --help` command will always show the latest set of options available to you. Here is an example of the _WinFSP/Cygfuse_ specific options available at time of writing:
 ```
 WinFsp-FUSE options:
     -o umask=MASK              set file permissions (octal)
