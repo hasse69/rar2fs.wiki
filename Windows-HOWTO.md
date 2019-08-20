@@ -1,4 +1,94 @@
 This quick guide will explain the basic steps to run _rar2fs_ on Windows using _WinFSP_ and _Cygfuse_.
 The instructions are written primarily for use with WinFSP and 64-bit Windows 10 but most of the guide should work also for e.g. _Dokany_ and other Windows versions, including 32-bit.
 
+# Step 1. Download and install Cygwin
+
+You install by running _setup-x86_64.exe_ (64-bit installation) or _setup-x86.exe_ (32-bit installation).
+To complete the build and run _rar2fs_ requires at least the following packages to be installed:
+
+* automake (install wrapper + latest version)
+* autoconf (install wrapper + latest version)
+* binutils
+* gcc-core
+* gcc-g++
+* make
+* git
+* wget
+
+After the installation of Cygwin completes, startup the _Cygwin64_ or _Cygwin32_ _Terminal_.
+
+# Step 2. Download rar2fs
+
+In the _Cygwin Terminal_ run the following commands. In this and following sections the output presented are examples only. The actual output may deviate slightly but should otherwise look very similar or something is most certainly wrong.
+```
+$ git clone https://github.com/hasse69/rar2fs.git
+Cloning into ‘rar2fs’…
+remote: Counting objects: 773, done.
+remote: Total 773 (delta 0), reused 0 (delta 0), pack-reused 773
+Receiving objects: 100% (773/773), 548.34 KiB | 684.00 KiB/s, done.
+Resolving deltas: 100% (555/555), done.
+$ cd rar2fs/
+$ autoreconf -fi
+configure.ac:20: installing ‘config/compile’
+configure.ac:8: installing ‘config/config.guess’
+configure.ac:8: installing ‘config/config.sub’
+configure.ac:9: installing ‘config/install-sh’
+configure.ac:9: installing ‘config/missing’
+Makefile.am: installing ‘./INSTALL’
+Makefile.am: installing ‘config/depcomp’
+```
+
+# Step 3. Download and build UnRAR source library
+
+From the _rar2fs_ folder run _wget_ to download the latest version of _UnRAR source_.
+In the example below the latest version at that time was 5.6.5. You can find the 
+most recent version here https://www.rarlab.com/rar_add.htm.
+```
+$ wget https://www.rarlab.com/rar/unrarsrc-5.6.5.tar.gz
+–2018-09-01 13:00:18-- https://www.rarlab.com/rar/unrarsrc-5.6.5.tar.gz
+Resolving www.rarlab.com (www.rarlab.com)… 5.135.104.98
+Connecting to www.rarlab.com (www.rarlab.com)|5.135.104.98|:443… connected.
+HTTP request sent, awaiting response… 200 OK
+Length: 226296 (221K) [application/x-gzip]
+Saving to: ‘unrarsrc-5.6.5.tar.gz’
+
+unrarsrc-5.6.5.tar.gz 100%[========================================================================>] 220.99K --.-KB/s in 0.1s
+
+2018-09-01 13:00:18 (1.73 MB/s) - ‘unrarsrc-5.6.5.tar.gz’ saved [226296/226296]
+$ tar -zxf unrarsrc-5.6.5.tar.gz
+$ cd unrar
+$ make lib
+```
+After building the library, sitting in the _unrar_ folder, double check that the following file was created
+```
+$ ls -l libunrar.a
+-rw-r--r-- 1 User None 408K Aug  8 21:34 libunrar.a
+```
+# Step 4. Install WinFSP and Cygfuse
+
+Now it is time to install _WinFSP_. Download latest stable version from here https://github.com/billziss-gh/winfsp/releases and run the installer. Select both _fuse_ and _core_ for installation. The _development_ part is not needed unless you plan to write your own WinFSP enabled file systems.
+From a Cygwin-terminal, change to the WinFSP cygfuse installation folder and run _install.sh_.
+```
+$ cd /cygdrive/c/Program\ Files\ (x86)/WinFsp/opt/cygfuse
+$./install.sh
+FUSE for Cygwin installed.
+```
+Now double check that all necessary files were installed.
+```
+$ find / -name *fuse*
+/bin/cygfuse-2.8.dll
+/lib/libfuse-2.8.dll.a
+/lib/libfuse.dll.a
+/lib/pkgconfig/fuse.pc
+/usr/include/fuse
+/usr/include/fuse/fuse.h
+/usr/include/fuse/fuse_common.h
+/usr/include/fuse/fuse_opt.h
+/usr/include/fuse/winfsp_fuse.h
+/usr/libexec/git-core/mergetools/diffuse
+/usr/bin/cygfuse-2.8.dll
+/usr/lib/libfuse-2.8.dll.a
+/usr/lib/libfuse.dll.a
+/usr/lib/pkgconfig/fuse.pc
+```
 **WORK IN PROGRESS**
