@@ -111,11 +111,32 @@ $ rar2fs
 Usage: rar2fs source mountpoint [options]
 Try rar2fs -h' or rar2fs --help’ for more information.
 ```
-Now you have a working rar2fs executable possible to run from a Cygwin-terminal.
-To integrate _rar2fs_ fully as a Windows (net) service you need to read up on the WinFSP documentation.
+Now you have a working _rar2fs_ executable possible to run from a Cygwin-terminal.
+To integrate _rar2fs_ fully as a Windows (net) service you need to read up on the _WinFSP_ documentation.
 But one source of information is here https://github.com/billziss-gh/winfsp/wiki/WinFsp-Service-Architecture
 
-The WinFSP/Cygwin build of _rar2fs_ introduces a few more mount options, most of which you normally do not need to worry about. What is important is to set the _uid_ and _gid_ to -1. This will make sure the mount is performed with credentials belonging to current user and group rather than _System_, which is otherwise the default.
+The _WinFSP/Cygwin_ build of _rar2fs_ introduces a few different mount options compared to legacy _FUSE_, most of which you normally do not need to worry about. The `rar2fs --help` command will always show the latest set of options available to you. Here is an example of the options available at time of writing:
+```
+WinFsp-FUSE options:
+    -o umask=MASK              set file permissions (octal)
+    -o create_umask=MASK       set newly created file permissions (octal)
+    -o uid=N                   set file owner (-1 for mounting user id)
+    -o gid=N                   set file group (-1 for mounting user group)
+    -o rellinks                interpret absolute symlinks as volume relative
+    -o volname=NAME            set volume label
+    -o VolumePrefix=UNC        set UNC prefix (/Server/Share)
+        --VolumePrefix=UNC     set UNC prefix (\Server\Share)
+    -o FileSystemName=NAME     set file system name
+    -o DebugLog=FILE           debug log file (requires -d)
+
+WinFsp-FUSE advanced options:
+    -o FileInfoTimeout=N       metadata timeout (millis, -1 for data caching)
+    -o DirInfoTimeout=N        directory info timeout (millis)
+    -o VolumeInfoTimeout=N     volume info timeout (millis)
+    -o KeepFileCache           do not discard cache when files are closed
+    -o ThreadCount             number of file system dispatcher threads
+```
+What is important is to set the _uid_ and _gid_ to -1. This will make sure the mount is performed with credentials belonging to current user and group rather than _System_, which is otherwise the default.
 Another thing to remember is how _Cygfuse_ works with mount points. If you chose to mount to a folder that folder must *not* exist under Cygwin prior to the mount (compare with Linux for which the folder must exist or else the mount will fail). It is also possible to mount to a Windows drive letter instead of a local folder. Below is an example of such a mount to drive P:
 ```
 $ rar2fs /cygdrive/x/files/ p: -ouid=-1,gid=-1
