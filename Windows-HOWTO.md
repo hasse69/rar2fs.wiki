@@ -169,14 +169,14 @@ The P: drive can now be accessed as any other drive from the Windows explorer or
 It is possible to run _rar2fs_ and mount folders and/or drives directly from the Windows environment / Command Prompt. You do not need to run it through the _Cygwin_ shell. Actually, to be able to setup the Windows service and explorer integration later you must make sure _rar2fs_ can run outside of the _Cygwin_ environment. To allow this there is only one thing you need to do and that is to add the path to some required DLLs to the _Windows System Path_.
 
 Here are a few simple steps to do that on Windows 10 and Windows 8.
-1. In Search, search for and then select: _Control Panel_
-2. Select _System and Security_ and then select _System_
-2. Click the _Advanced System Settings_ link.
-3. Click _Environment Variables_. In the section _System Variables_ (not _User Variables_), find the _Path_ environment variable and select it. Click Edit. If the _Path_ environment variable does not exist, click New. 
-4. In the _Edit system variable_ (or _New system variable_) window, specify the value of the _Path_ environment variable. For a _Cywgin_ 64-bit default install, the value to add is _%SYSTEMDRIVE%\cygwin64\bin_
+1. In **Search**, search for and then select: **Control Panel**
+2. Select **System and Security** and then select **System**
+2. Click the **Advanced System Settings** link.
+3. Click **Environment Variables**. In the section **System Variables** (not **User Variables**), find the _Path_ environment variable and select it. Click Edit. If the _Path_ environment variable does not exist, click New. 
+4. In the **Edit system variable** (or **New system variable**) window, specify the value of the _Path_ environment variable. For a _Cywgin_ 64-bit default install, the value to add is `%SYSTEMDRIVE%\cygwin64\bin`
 5. Click OK. Close all remaining windows by clicking OK.
 
-To verify that is works, start the Windows Command Prompt (In search, search for _cmd_).
+To verify that is works, start the Windows Command Prompt (In **Search**, search for **cmd**).
 ```
 Microsoft Windows [Version 10.0.18362.295]
 (c) 2019 Microsoft Corporation. All rights reserved.
