@@ -170,7 +170,7 @@ The P: drive can now be accessed as any other drive from the Windows explorer or
 ***
 
 # Step 6. Enable rar2fs to run from Windows
-It is possible to run _rar2fs_ and mount folders and/or drives directly from the Windows environment / Command Shell. You do not need to run it through the _Cygwin_ shell. Actually, to be able to setup the Windows service and explorer integration later you must make sure _rar2fs_ can run outside of the _Cygwin_ environment. To allow this there is only one thing you need to do and that is to add the path to some required DLLs to the _Windows System Path_.
+It is possible to run _rar2fs_ and mount folders and/or drives directly from the Windows environment / Command Prompt. You do not need to run it through the _Cygwin_ shell. Actually, to be able to setup the Windows service and explorer integration later you must make sure _rar2fs_ can run outside of the _Cygwin_ environment. To allow this there is only one thing you need to do and that is to add the path to some required DLLs to the _Windows System Path_.
 
 Here are a few simple steps to do that on Windows 10 and Windows 8.
 1. In Search, search for and then select: _Control Panel_
@@ -179,3 +179,20 @@ Here are a few simple steps to do that on Windows 10 and Windows 8.
 3. Click _Environment Variables_. In the section _System Variables_ (not _User Variables_), find the _Path_ environment variable and select it. Click Edit. If the _Path_ environment variable does not exist, click New. 
 4. In the _Edit system variable_ (or _New system variable_) window, specify the value of the _Path_ environment variable. For a _Cywgin_ 64-bit default install, the value to add is _%SYSTEMDRIVE%\cygwin64\bin_
 5. Click OK. Close all remaining windows by clicking OK.
+
+To verify that is works, start the Windows Command Prompt (In search, search for _cmd_).
+```
+Microsoft Windows [Version 10.0.18362.295]
+(c) 2019 Microsoft Corporation. All rights reserved.
+
+C:\Users\User>cd c:\cygwin64\home\User\rar2fs
+
+c:\cygwin64\home\User\rar2fs>rar2fs.exe
+Usage: rar2fs source mountpoint [options]
+Try `rar2fs -h' or `rar2fs --help' for more information.
+
+c:\cygwin64\home\User\rar2fs>
+```
+If you get the same output as shown above when trying to execute _rar2fs.exe_ then everything is ready to go.
+
+
