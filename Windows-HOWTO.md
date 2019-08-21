@@ -167,9 +167,7 @@ $ rar2fs /cygdrive/x/files/ p: -ouid=-1,gid=-1
 ``` 
 The P: drive can now be accessed as any other drive from the Windows explorer or from _Cygwin_ as _/cygdrive/p_.
 
-***
-
-# Step 6. Enable rar2fs to run from Windows
+# Step 6. Enable rar2fs to run from Windows (optional)
 It is possible to run _rar2fs_ and mount folders and/or drives directly from the Windows environment / Command Prompt. You do not need to run it through the _Cygwin_ shell. Actually, to be able to setup the Windows service and explorer integration later you must make sure _rar2fs_ can run outside of the _Cygwin_ environment. To allow this there is only one thing you need to do and that is to add the path to some required DLLs to the _Windows System Path_.
 
 Here are a few simple steps to do that on Windows 10 and Windows 8.
@@ -195,4 +193,46 @@ c:\cygwin64\home\User\rar2fs>
 ```
 If you get the same output as shown above when trying to execute _rar2fs.exe_ then everything is ready to go.
 
+# Step 7. WinFSP launcher integration (optional)
+The _WinFSP/launcher_ can be made fully aware of the _rar2fs_ file system.
+This will enable the use of e.g. the `net use` command or mounting the file system as a 
+drive using the Windows Explorer _Map Network Drive_ feature. The benefit of going for 
+this approach is that the network drives are usually (unless explicitly told not to) restored
+automatically after system boot. It also possible to disconnect such drives from the
+Windows explorer directly. There is currently however one limitation, mounting an already mounted
+network drive might not work, e.g. a Samba/CIFS share from Linux assigned to a Windows drive letter.
+If it works or not all boils down to the actual permissions/ownership set on the share itself.
+
+The launcher recently had some new features added which this guide will make use of.
+For that reason we need to make sure a version of _WinFSP_ is installed that supports them.
+At time of writing that means we need to install at least `WinFSP 2019.3 B2` which can be downloaded here
+https://github.com/billziss-gh/winfsp/releases/download/v1.5B2/winfsp-1.5.19192.msi
+
+If an older stable version was used in the previous steps there is no real need to redo all of them.
+Simply uninstall the old version and upgrade to the new one. And to be on the safe side,
+make sure to also re-install _cygfuse_ using `install.sh` in the _WinFSP/opt_ installation folder. 
+Rebuilding _rar2fs_ should not really be necessary, but it does not hurt either.
+
+To enable the launcher integration we need to add a few entries in the Windows registry.
+Create a file named e.g. `rar2fs.reg` somewhere easily found (we need to execute it later)
+that contains the following lines:
+```
+Windows Registry Editor Version 5.00
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\WinFsp\Services\rar2fs]
+"Executable"="c:\\cygwin64\\home\\User\\rar2fs\\rar2fs.exe"
+"JobControl"=dword:00000001
+"Security"="D:P(A;;RPWPLC;;;WD)"
+"CommandLine"="-f /cygdrive/%\\/b/_1 %2 --VolumePrefix=%1 -o UserName=%\\+_U"
+```
+Note that the _Executable_ entry must be adjusted according to your own setup.
+Once the file has been created, browse to it and double-click. This should install
+the _rar2fs_ key in the registry.
+
+Now to test if everything works, right-click **This PC** and chose **Map network drive**.
+If we have a directory `D:\myfiles` that contains the archives we wish to mount, then
+in the pop-up dialog enter `\\rar2fs\d\myfiles` as the _Folder_. Note the double backslash before rar2fs.
+Also, make sure to replace `\d\myfiles\` with whatever path you have to your archives.
+If everything went well a new drive letter (whatever you selected) should now be visible under **This PC** in the
+**Network Location** section.
 
