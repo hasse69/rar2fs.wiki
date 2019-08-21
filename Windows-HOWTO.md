@@ -74,7 +74,7 @@ Now it is time to install _WinFSP_. Download latest stable version from here htt
 From a Cygwin-terminal, change to the WinFSP cygfuse installation folder and run _install.sh_.
 ```
 $ cd /cygdrive/c/Program\ Files\ \(x86\)/WinFsp/opt/cygfuse
-$./install.sh
+$ ./install.sh
 FUSE for Cygwin installed.
 ```
 Now double check that all necessary files were installed (the below comes from a more recent version of _WinFSP_).
