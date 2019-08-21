@@ -73,7 +73,7 @@ $ ls -l libunrar.a
 Now it is time to install _WinFSP_. Download latest stable version from here https://github.com/billziss-gh/winfsp/releases and run the installer. Select both _fuse_ and _core_ for installation. The _development_ part is not needed unless you plan to write your own WinFSP enabled file systems.
 From a Cygwin-terminal, change to the WinFSP cygfuse installation folder and run _install.sh_.
 ```
-$ cd /cygdrive/c/Program\ Files\ (x86)/WinFsp/opt/cygfuse
+$ cd /cygdrive/c/Program\ Files\ \(x86\)/WinFsp/opt/cygfuse
 $./install.sh
 FUSE for Cygwin installed.
 ```
