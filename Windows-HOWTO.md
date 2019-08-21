@@ -77,24 +77,42 @@ $ cd /cygdrive/c/Program\ Files\ (x86)/WinFsp/opt/cygfuse
 $./install.sh
 FUSE for Cygwin installed.
 ```
-Now double check that all necessary files were installed.
+Now double check that all necessary files were installed (the below comes from a more recent version of _WinFSP_).
 ```
 $ find / -name *fuse*
 /bin/cygfuse-2.8.dll
+/bin/cygfuse-3.2.dll
 /lib/libfuse-2.8.dll.a
+/lib/libfuse-3.2.dll.a
 /lib/libfuse.dll.a
+/lib/libfuse3.dll.a
 /lib/pkgconfig/fuse.pc
+/lib/pkgconfig/fuse3.pc
 /usr/include/fuse
 /usr/include/fuse/fuse.h
 /usr/include/fuse/fuse_common.h
 /usr/include/fuse/fuse_opt.h
 /usr/include/fuse/winfsp_fuse.h
+/usr/include/fuse3
+/usr/include/fuse3/fuse.h
+/usr/include/fuse3/fuse_common.h
+/usr/include/fuse3/fuse_opt.h
+/usr/include/fuse3/winfsp_fuse.h
 /usr/libexec/git-core/mergetools/diffuse
 /usr/bin/cygfuse-2.8.dll
+/usr/bin/cygfuse-3.2.dll
 /usr/lib/libfuse-2.8.dll.a
+/usr/lib/libfuse-3.2.dll.a
 /usr/lib/libfuse.dll.a
+/usr/lib/libfuse3.dll.a
 /usr/lib/pkgconfig/fuse.pc
+/usr/lib/pkgconfig/fuse3.pc
 ```
+Note that if you chose to install `Dokany` instead the set of files and their names will differ slightly.
+That does not matter, `rar2fs` is clever enough to pick up the correct files automatically.
+The important thing to remember here is that `WinFSP` and `Dokany` should never co-exist. Chose one or the other.
+Otherwise there is a huge risk for conflicts.
+
 # Step 5. Configure and install rar2fs
 From a Cygwin-terminal enter the _rar2fs_ folder
 ```
