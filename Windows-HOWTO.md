@@ -137,8 +137,6 @@ Now you have a working _rar2fs_ executable possible to run from a Cygwin-termina
 To integrate _rar2fs_ fully as a Windows (net) service you need to read up on the _WinFSP_ documentation.
 But one source of information is here https://github.com/billziss-gh/winfsp/wiki/WinFsp-Service-Architecture
 
-***
-
 The _WinFSP/Cygwin_ build of _rar2fs_ introduces a few different mount options compared to legacy _FUSE_, most of which you normally do not need to worry about. The `rar2fs --help` command will always show the latest set of options available to you. Here is an example of the _WinFSP/Cygfuse_ specific options available at time of writing:
 ```
 WinFsp-FUSE options:
@@ -236,3 +234,4 @@ Also, make sure to replace `\d\myfiles\` with whatever path you have to your arc
 If everything went well a new drive letter (whatever you selected) should now be visible under **This PC** in the
 **Network Location** section.
 
+***
