@@ -166,3 +166,16 @@ Another thing to remember is how _Cygfuse_ works with mount points. If you chose
 $ rar2fs /cygdrive/x/files/ p: -ouid=-1,gid=-1
 ``` 
 The P: drive can now be accessed as any other drive from the Windows explorer or from _Cygwin_ as _/cygdrive/p_.
+
+***
+
+# Step 6. Enable rar2fs to run from Windows
+It is possible to run _rar2fs_ and mount folders and/or drives directly from the Windows environment / Command Shell. You do not need to run it through the _Cygwin_ shell. Actually, to be able to setup the Windows service and explorer integration later you must make sure _rar2fs_ can run outside of the _Cygwin_ environment. To allow this there is only one thing you need to do and that is to add the path to some required DLLs to the _Windows System Path_.
+
+Here are a few simple steps to do that on Windows 10 and Windows 8.
+1. In Search, search for and then select: _Control Panel_
+2. Select _System and Security_ and then select _System_
+2. Click the _Advanced System Settings_ link.
+3. Click _Environment Variables_. In the section _System Variables_ (not _User Variables_), find the _Path_ environment variable and select it. Click Edit. If the _Path_ environment variable does not exist, click New. 
+4. In the _Edit system variable_ (or _New system variable_) window, specify the value of the _Path_ environment variable. For a _Cywgin_ 64-bit default install, the value to add is _%SYSTEMDRIVE%\cygwin64\bin_
+5. Click OK. Close all remaining windows by clicking OK.
