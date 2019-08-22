@@ -19,7 +19,7 @@ To complete the build and run _rar2fs_ requires at least the following packages 
 * git
 * wget
 
-After the installation of Cygwin completes, startup the _Cygwin64_ or _Cygwin32_ _Terminal_.
+After the installation completes, run the **Cygwin64-** or **Cygwin32 Terminal** depending on what version you selected (should be located somewhere on your desktop).
 
 # Step 2. Download rar2fs
 
