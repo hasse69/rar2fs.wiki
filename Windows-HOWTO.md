@@ -5,7 +5,7 @@ The instructions are written primarily for use with WinFSP and 64-bit Windows 10
 
 # Step 1. Download and install Cygwin
 
-Download _Cygwin_ from here https://www.cygwin.com/.
+Download _Cygwin_ from [here](https://www.cygwin.com/).
 
 You install by running _setup-x86_64.exe_ (64-bit installation) or _setup-x86.exe_ (32-bit installation).
 To complete the build and run _rar2fs_ requires at least the following packages to be installed:
@@ -46,7 +46,7 @@ Makefile.am: installing ‘config/depcomp’
 
 From the _rar2fs_ folder run _wget_ to download the latest version of _UnRAR source_.
 In the example below the latest version at that time was 5.6.5. You can find the 
-most recent version here https://www.rarlab.com/rar_add.htm.
+most recent version [here](https://www.rarlab.com/rar_add.htm).
 ```
 $ wget https://www.rarlab.com/rar/unrarsrc-5.6.5.tar.gz
 –2018-09-01 13:00:18-- https://www.rarlab.com/rar/unrarsrc-5.6.5.tar.gz
@@ -70,7 +70,7 @@ $ ls -l libunrar.a
 ```
 # Step 4. Install WinFSP and Cygfuse
 
-Now it is time to install _WinFSP_. Download latest stable version from here https://github.com/billziss-gh/winfsp/releases and run the installer. Select both _fuse_ and _core_ for installation. The _development_ part is not needed unless you plan to write your own WinFSP enabled file systems.
+Now it is time to install _WinFSP_. Download latest stable version from [here](https://github.com/billziss-gh/winfsp/releases) and run the installer. Select both _fuse_ and _core_ for installation. The _development_ part is not needed unless you plan to write your own WinFSP enabled file systems.
 From a Cygwin-terminal, change to the WinFSP cygfuse installation folder and run _install.sh_.
 ```
 $ cd /cygdrive/c/Program\ Files\ \(x86\)/WinFsp/opt/cygfuse
@@ -134,8 +134,6 @@ Usage: rar2fs source mountpoint [options]
 Try rar2fs -h' or rar2fs --help’ for more information.
 ```
 Now you have a working _rar2fs_ executable possible to run from a Cygwin-terminal.
-To integrate _rar2fs_ fully as a Windows (net) service you need to read up on the _WinFSP_ documentation.
-But one source of information is here https://github.com/billziss-gh/winfsp/wiki/WinFsp-Service-Architecture
 
 The _WinFSP/Cygwin_ build of _rar2fs_ introduces a few different mount options compared to legacy _FUSE_, most of which you normally do not need to worry about. The `rar2fs --help` command will always show the latest set of options available to you. Here is an example of the _WinFSP/Cygfuse_ specific options available at time of writing:
 ```
@@ -201,8 +199,7 @@ Windows explorer directly.
 
 The launcher recently had some new features added which this guide will make use of.
 For that reason we need to make sure a version of _WinFSP_ is installed that supports them.
-At time of writing that means we need to install at least `WinFSP 2019.3 B2` which can be downloaded here
-https://github.com/billziss-gh/winfsp/releases/download/v1.5B2/winfsp-1.5.19192.msi
+At time of writing that means we need to install at least `WinFSP 2019.3 B2` which can be downloaded [here](https://github.com/billziss-gh/winfsp/releases/download/v1.5B2/winfsp-1.5.19192.msi).
 
 If an older stable version was used in the previous steps there is no real need to redo all of them.
 Simply uninstall the old version and upgrade to the new one. And to be on the safe side,
@@ -222,9 +219,14 @@ Windows Registry Editor Version 5.00
 "CommandLine"="-f /cygdrive/%\\/b/_1 %2 --VolumePrefix=%1 -o UserName=%\\+_U"
 "RunAs"="."
 ```
-Note that the _Executable_ entry must be adjusted according to your own setup.
 Once the file has been created, browse to it and double-click. This should install
 the _rar2fs_ key in the registry.
+
+Note that the _Executable_ entry must be adjusted according to your own setup.
+The _RunAs_ entry is optional but is required if you wish to mount already mounted network drives.
+Due to that the _laucher_ is by default executing using the _SYSTEM_ account there are limitations to what this account can access across network shares (e.g. Samba/CIFS) unless explicit permission has been given from the server side. Setting `RunAS` to a single `.` forces the the _launcher_ to execute in the context of the current user. But please read [this](  https://github.com/billziss-gh/winfsp/issues/126#issuecomment-353431860) since there might be security implications using this approoach. For now this the only way to be able to access such drices, to my knowledge at least. Feel free to experiment and get back to me if you find some better solution.
+
+
 
 Now to test if everything works, right-click **This PC** and chose **Map network drive**.
 If we have a directory `D:\myfiles` that contains the archives we wish to mount, then
