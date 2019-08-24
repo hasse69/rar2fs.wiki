@@ -222,9 +222,9 @@ Windows Registry Editor Version 5.00
 Once the file has been created, browse to it and double-click. This should install
 the _rar2fs_ key in the registry.
 
-Note that the _Executable_ entry must be adjusted according to your own setup.
-The _RunAs_ entry is optional but is required if you wish to mount already mounted network drives.
-Due to that the _laucher_ is by default executing using the _SYSTEM_ account there are limitations to what this account can access across network shares (e.g. Samba/CIFS) unless explicit permission has been given from the server side. Setting `RunAS` to a single `.` forces the the _launcher_ to execute in the context of the current user. But please read [this](  https://github.com/billziss-gh/winfsp/issues/126#issuecomment-353431860) since there might be security implications using this approoach. For now this the only way to be able to access such drices, to my knowledge at least. Feel free to experiment and get back to me if you find some better solution.
+Note that the **Executable** entry must be adjusted according to your own setup.
+The *'RunAs** entry is optional but is required if you wish to mount already mounted network drives.
+Due to that the _laucher_ is by default executing using the _SYSTEM_ account there are limitations to what this account can access across network shares (e.g. Samba/CIFS) unless explicit permission has been given from the server side. Setting **RunAS** to a single `.` forces the the _launcher_ to execute in the context of the current user. But please read [this](  https://github.com/billziss-gh/winfsp/issues/126#issuecomment-353431860) since there might be security implications using this approoach. For now this the only way to be able to access such drices, to my knowledge at least. Feel free to experiment and get back to me if you find some better solution.
 
 
 
