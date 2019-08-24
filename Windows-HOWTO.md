@@ -196,7 +196,7 @@ The _WinFSP/launcher_ can be made fully aware of the _rar2fs_ file system.
 This will enable the use of e.g. the `net use` command or mounting the file system as a 
 drive using the Windows Explorer _Map Network Drive_ feature. The benefit of going for 
 this approach is that the network drives are usually (unless explicitly told not to) restored
-automatically after system boot. It also possible to disconnect such drives from the
+automatically after system boot. It is also possible to disconnect such drives from the
 Windows explorer directly.
 
 The launcher recently had some new features added which this guide will make use of.
