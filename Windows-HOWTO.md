@@ -233,6 +233,6 @@ If we have a directory `D:\myfiles` that contains the archives we wish to mount,
 in the pop-up dialog enter `\\rar2fs\d\myfiles` as the _Folder_. Note the double backslash before rar2fs.
 Also, make sure to replace `\d\myfiles\` with whatever path you have to your archives.
 If everything went well a new drive letter (whatever you selected) should now be visible under **This PC** in the
-**Network Location** section.
+**Network Locations** section.
 
 ***
