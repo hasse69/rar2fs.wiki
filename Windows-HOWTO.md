@@ -197,9 +197,7 @@ This will enable the use of e.g. the `net use` command or mounting the file syst
 drive using the Windows Explorer _Map Network Drive_ feature. The benefit of going for 
 this approach is that the network drives are usually (unless explicitly told not to) restored
 automatically after system boot. It also possible to disconnect such drives from the
-Windows explorer directly. There is currently however one limitation, mounting an already mounted
-network drive might not work, e.g. a Samba/CIFS share from Linux assigned to a Windows drive letter.
-If it works or not all boils down to the actual permissions/ownership set on the share itself.
+Windows explorer directly.
 
 The launcher recently had some new features added which this guide will make use of.
 For that reason we need to make sure a version of _WinFSP_ is installed that supports them.
@@ -222,6 +220,7 @@ Windows Registry Editor Version 5.00
 "JobControl"=dword:00000001
 "Security"="D:P(A;;RPWPLC;;;WD)"
 "CommandLine"="-f /cygdrive/%\\/b/_1 %2 --VolumePrefix=%1 -o UserName=%\\+_U"
+"RunAs"="."
 ```
 Note that the _Executable_ entry must be adjusted according to your own setup.
 Once the file has been created, browse to it and double-click. This should install
