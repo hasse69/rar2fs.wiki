@@ -148,6 +148,9 @@ Options=allow_other
 WantedBy=multi-user.target
 ```
 
+The Type= specification was originally Type=fuse.rar2fs but that was failing on a debian host since it was not able to find the mount.rar2fs file when the type was fuse.rar2fs
+
+
 If we did everything correct above we should now be able to copy and enable the unit files:
 ```
    # Copy files to systemd
