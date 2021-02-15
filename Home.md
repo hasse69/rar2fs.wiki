@@ -141,7 +141,7 @@ Description=Show me some rar2fs magic
 [Mount]
 What=/mnt/mymount/rarfiles
 Where=/mnt/mymount/magic
-Type=fuse.rar2fs
+Type=rar2fs
 Options=allow_other
 
 [Install]
