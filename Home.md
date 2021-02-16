@@ -115,6 +115,13 @@ Example setup:
 * Mount point with .rar archives in it: /mnt/mymount/rarfiles
 * Mount point where rar2fs will serve the magic: /mnt/mymount/magic
 
+Before you begin, ensure you are able to manually mount the filesystem using the mount command not using rar2fs directly.
+This will ensure that you have the proper fileystem type to specify in the unit file, and also that the system can find the mount.rar2fs binary.
+
+On my raspberry pi OS install, mount.rar2fs was installed in /usr/local/sbin, so I needed to add a symlink in /sbin
+
+sudo ln -s /usr/local/sbin/mount.rar2fs /sbin/mount.rar2fs
+
 systemd requires that the unit files has the same name as the "where" path but with "-" instead of "/" to reflect the file system path.
 
 Create the two files like below, change the name of the file to your desired path. Then copy the contents and change the path once more and add any additional options that you want to pass to rar2fs for mounting.
