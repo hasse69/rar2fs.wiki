@@ -157,6 +157,10 @@ WantedBy=multi-user.target
 
 The Type= specification was originally Type=fuse.rar2fs but that was failing on a debian host since it was not able to find the mount.rar2fs file when the type was fuse.rar2fs
 
+It is also possible to pass rar2fs flags in the Options field. For example if wanted to pass `--seek-length=1` in the example above, it would look like this
+
+`Options=allow_other,--seek-length=1`
+
 
 If we did everything correct above we should now be able to copy and enable the unit files:
 ```
